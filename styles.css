@@ -1,0 +1,107 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #020617 !important;
+    color: #f1f5f9 !important;
+    min-height: 100vh;
+}
+
+header {
+    background: #0f172a;
+    border-bottom: 1px solid #1e293b;
+    padding: 16px 24px;
+}
+
+header > div {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1, h2, h3 {
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+main {
+    max-width: 1280px;
+    margin: 20px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.glass-card, aside > section {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+canvas, video, svg {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+button, select {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 6px;
+    margin-bottom: 8px;
+}
+
+label {
+    display: inline-block;
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+input[type="file"], .hidden {
+    display: none;
+}
+
+section > div:last-child {
+    background: #020617;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+#tdsBadge, #opticalAdvice {
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #34d399;
+    font-weight: bold;
+    text-align: center;
+}

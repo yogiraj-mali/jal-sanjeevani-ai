@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jal-Sanjeevani AI | Hydro-Intelligence Platform</title>
+    <script src="https://tailwindcss.com"></script>
+    <script src="https://jsdelivr.net"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="bg-slate-900/90 backdrop-blur border-b border-cyan-900/50 sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-slate-950 font-bold text-xl">💧</div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent" data-i18n="appTitle">Jal-Sanjeevani AI</h1>
+                    <p class="text-xs text-slate-400" data-i18n="appSubtitle">ISRO / GSDA Citizen Hydro-Intelligence Grid</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="backendStatus" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">⚡ Edge-AI Mode</span>
+                <button id="langToggle" class="px-4 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-sm font-medium transition cursor-pointer">
+                    मराठी / English
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="max-w-7xl mx-auto w-full p-4 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+        
+        <!-- Left & Center Modules (8 Columns) -->
+        <div class="lg:col-span-8 space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Module 1: Acoustic Salinity Tester -->
+                <section class="glass-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60">
+                    <h2 class="text-lg font-semibold text-cyan-300 mb-1" data-i18n="mod1Title">1. Acoustic Water Salinity Tester</h2>
+                    <p class="text-xs text-slate-400 mb-4" data-i18n="mod1Desc">Tap a glass of water with a spoon for 3s to measure TDS via FFT resonance.</p>
+                    <canvas id="audioCanvas" width="320" height="100" class="w-full h-24 bg-slate-950 rounded-xl border border-slate-800 mb-3"></canvas>
+                    <div class="flex gap-2 mb-3">
+                        <button id="startAudioBtn" class="flex-1 py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-sm transition cursor-pointer" data-i18n="btnRecord">🎙️ Record 3s Tap</button>
+                        <label class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm cursor-pointer border border-slate-700">
+                            📁 .WAV <input type="file" id="wavUpload" accept="audio/*" class="hidden">
+                        </label>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs space-y-1">
+                        <div class="flex justify-between"><span class="text-slate-400">Dominant Freq:</span> <span id="freqVal" class="font-mono text-cyan-300">-- Hz</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Est. Density:</span> <span id="densityVal" class="font-mono text-cyan-300">-- g/cm³</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Estimated TDS:</span> <span id="tdsVal" class="font-mono font-bold text-white">-- ppm</span></div>
+                        <div id="tdsBadge" class="mt-2 text-center py-1 rounded bg-slate-800 text-slate-400 font-semibold">Awaiting Acoustic Scan</div>
+                    </div>
+                </section>
+
+                <!-- Module 2: Optical CV Turbidity Scanner -->
+                <section class="glass-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60">
+                    <h2 class="text-lg font-semibold text-emerald-300 mb-1" data-i18n="mod2Title">2. Optical CV Turbidity Scanner</h2>
+                    <p class="text-xs text-slate-400 mb-4" data-i18n="mod2Desc">Capture or upload water sample image to analyze RGB purity & NTU.</p>
+                    <div class="relative w-full h-24 bg-slate-950 rounded-xl border border-slate-800 mb-3 overflow-hidden flex items-center justify-center">
+                        <video id="webcamVideo" autoplay playsinline class="hidden w-full h-full object-cover"></video>
+                        <canvas id="photoCanvas" width="320" height="100" class="w-full h-full object-cover"></canvas>
+                    </div>
+                    <div class="flex gap-2 mb-3">
+                        <button id="camToggleBtn" class="flex-1 py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs transition cursor-pointer" data-i18n="btnCam">📷 Start Cam</button>
+                        <button id="captureBtn" class="hidden flex-1 py-2 px-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer">📸 Snap</button>
+                        <label class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs cursor-pointer border border-slate-700">
+                            🖼️ Upload <input type="file" id="imgUpload" accept="image/*" class="hidden">
+                        </label>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs space-y-1">
+                        <div class="flex justify-between"><span class="text-slate-400">Water Purity:</span> <span id="purityVal" class="font-mono font-bold text-emerald-300">-- %</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Turbidity:</span> <span id="ntuVal" class="font-mono text-emerald-300">-- NTU</span></div>
+                        <div id="opticalAdvice" class="mt-2 text-center py-1 px-2 rounded bg-slate-800 text-slate-400">Awaiting Optical Sample</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Module 5: Maharashtra Virtual Water-Swap Map & Fog Tower -->
+            <section class="glass-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60">
+                <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+                    <div>
+                        <h2 class="text-lg font-semibold text-blue-300" data-i18n="mod5Title">3. Maharashtra Virtual Water-Swap & Fog Harvesting</h2>
+                        <p class="text-xs text-slate-400" data-i18n="mod5Desc">Coastal Desalination -> Konkan triggers Gravity Sahyadri Release -> Marathwada.</p>
+                    </div>
+                    <button id="triggerSwapBtn" class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">🌊 Water-Swap Active</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                    <div class="md:col-span-7 bg-slate-950 rounded-xl p-3 border border-slate-800">
+                        <svg viewBox="0 0 400 240" class="w-full h-48">
+                            <path d="M40,40 L120,30 L260,35 L370,60 L350,130 L270,150 L210,190 L110,220 L55,180 L35,100 Z" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+                            <circle cx="48" cy="110" r="7" fill="#38bdf8"/>
+                            <text x="15" y="132" fill="#7dd3fc" font-size="9">Konkan Desal</text>
+                            <circle cx="95" cy="125" r="8" fill="#34d399"/>
+                            <text x="72" y="148" fill="#6ee7b7" font-size="9">Sahyadri Dams</text>
+                            <circle cx="220" cy="120" r="9" fill="#f87171"/>
+                            <text x="195" y="142" fill="#fca5a5" font-size="9">Marathwada</text>
+                            <circle cx="145" cy="175" r="7" fill="#fbbf24"/>
+                            <text x="120" y="195" fill="#fde68a" font-size="9">Solapur/Sangli</text>
+                            <path d="M48,110 Q70,95 95,125" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6,6" class="water-flow"/>
+                            <path d="M95,125 Q155,95 220,120" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="8,6" class="water-flow"/>
+                            <path d="M95,125 Q115,155 145,175" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6,6" class="water-flow"/>
+                        </svg>
+                    </div>
+                    <div class="md:col-span-5 bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                        <h3 class="text-sm font-semibold text-cyan-300">🗼 Solar-Acoustic Fog Tower</h3>
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-400"><span>Humidity:</span><span id="humLabel" class="text-white">78%</span></div>
+                            <input type="range" id="humSlider" min="30" max="100" value="78" class="w-full accent-cyan-400">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-400"><span>Wind Speed:</span><span id="windLabel" class="text-white">18 km/h</span></div>
+                            <input type="range" id="windSlider" min="5" max="45" value="18" class="w-full accent-cyan-400">
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-cyan-950/40 border border-cyan-800/50 text-center">
+                            <p class="text-[11px] text-cyan-300">2.8x Ultrasonic Vibration Boost</p>
+                            <p id="fogYield" class="text-lg font-bold text-white">1,474 L/day</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module 6: District Drought Budgeting & AI Crop Advisory -->
+            <section class="glass-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60">
+                <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+                    <h2 class="text-lg font-semibold text-amber-300" data-i18n="mod6Title">4. District Drought Budgeting & AI Crop Advisory</h2>
+                    <select id="districtSelect" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white">
+                        <option value="Kolhapur">Kolhapur</option>
+                        <option value="Latur">Latur</option>
+                        <option value="Beed">Beed</option>
+                        <option value="Solapur">Solapur</option>
+                        <option value="Sangli">Sangli</option>
+                        <option value="Chhatrapati Sambhajinagar">Chhatrapati Sambhajinagar</option>
+                        <option value="Ratnagiri">Ratnagiri</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-400 mb-1"><span>Groundwater Depth:</span><span id="gwLabel" class="text-amber-300 font-bold">18 m</span></div>
+                            <input type="range" id="gwSlider" min="5" max="80" value="18" class="w-full accent-amber-400">
+                        </div>
+                        <div id="cropAdvisory" class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+                            <strong>AI Advisory (Kolhapur):</strong> Adopt Sub-surface Drip for Sugarcane; save 25% Panchganga basin water.
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                        <canvas id="budgetChart" height="150"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Sidebar: Report Card, Voice AI & Hydro-Grid (4 Columns) -->
+        <aside class="lg:col-span-4 space-y-6">
+            <section id="reportCard" class="p-5 rounded-2xl border-2 border-emerald-500 bg-slate-900 shadow-xl space-y-3">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Verified Hydro-Badge</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Water Health Report</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-white p-1 rounded-lg grid grid-cols-3 gap-0.5">
+                        <div class="bg-slate-950"></div><div class="bg-white"></div><div class="bg-slate-950"></div>
+                        <div class="bg-white"></div><div class="bg-slate-950"></div><div class="bg-white"></div>
+                        <div class="bg-slate-950"></div><div class="bg-slate-950"></div><div class="bg-slate-950"></div>
+                    </div>
+                </div>
+                <div class="text-xs space-y-1.5 bg-slate-950 p-3 rounded-xl border border-slate-800">
+                    <div class="flex justify-between"><span class="text-slate-400">District:</span><span id="cardDistrict" class="font-semibold text-white">Kolhapur</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Acoustic TDS:</span><span id="cardTds" class="font-mono text-cyan-300">245 ppm</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Optical Purity:</span><span id="cardPurity" class="font-mono text-emerald-300">96%</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Timestamp:</span><span id="cardTime" class="text-slate-300">Just now</span></div>
+                </div>
+                <div class="flex gap-2">
+                    <button id="downloadCardBtn" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white border border-slate-700 cursor-pointer">⬇️ Save Card</button>
+                    <button id="copyWhatsappBtn" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white cursor-pointer">📲 WhatsApp Alert</button>
+                </div>
+            </section>
+
+            <section class="p-4 rounded-2xl border border-slate-800 bg-slate-900/60 flex items-center justify-between">
+                <div>
+                    <h3 class="text-sm font-semibold text-purple-300">🩺 AI Voice Water Doctor</h3>
+                    <p class="text-[11px] text-slate-400">Speaks scan advice in Marathi/English</p>
+                </div>
+                <button id="testVoiceBtn" class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white cursor-pointer">🔊 Test</button>
+            </section>
+
+            <section class="p-5 rounded-2xl border border-slate-800 bg-slate-900/60">
+                <h3 class="text-sm font-semibold text-cyan-300 mb-3">🛰️ ISRO/GSDA Hydro-Grid Feed</h3>
+                <div id="hydroFeed" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
+            </section>
+        </aside>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
